@@ -1,0 +1,26 @@
+# HTTP Proxy Server Configuration
+
+[cache]
+enabled = true
+max_size_mb = 100
+ttl_seconds = 3600
+
+# Backend servers for load balancing (optional)
+# If empty, the proxy will forward requests to the original destination
+backends = [
+    # "http://backend1.example.com:8080",
+    # "http://backend2.example.com:8080",
+    # "http://backend3.example.com:8080",
+]
+
+[load_balancer]
+# Strategy: "round_robin", "random", "least_conn"
+strategy = "round_robin"
+
+[pool]
+max_idle_per_host = 10
+idle_timeout_seconds = 90
+
+[timeout]
+connect_seconds = 5
+request_seconds = 30
